@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Ropa Mary - Boutique Exclusiva</title>
+    
+    <style>
+        /* Variables de Color (Estilo Boutique de Lujo) */
+        :root {
+            --color-fondo: #0b090a;
+            --color-madera: #1a1110;
+            --color-tarjeta: #161212;
+            --color-oro: #d4af37;
+            --color-oro-brillo: #f3e5ab;
+            --color-texto-blanco: #f5f5f5;
+            --color-texto-gris: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Georgia', serif;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto-blanco);
+            background-image: radial-gradient(circle at 50% 20%, #211514 0%, #0b090a 60%);
+        }
+
+        /* ENCABEZADO PRINCIPAL (Fachada de la tienda) */
+        header {
+            background: linear-gradient(180deg, var(--color-madera) 0%, #110b0a 100%);
+            padding: 40px 20px 20px 20px;
+            border-bottom: 3px double var(--color-oro);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-oro), transparent);
+        }
+
+        /* RECREACIÓN DEL LOGO CREATIVO */
+        .logo-contenedor {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #110b0a;
+            padding: 5px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3), inset 0 0 15px rgba(0,0,0,0.8);
+            border: 2px dashed var(--color-oro);
+        }
+
+        .logo-grafico {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* MENÚ DE NAVEGACIÓN FLOTANTE */
+        nav {
+            margin-top: 10px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: var(--color-texto-gris);
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: 10px 18px;
+            position: relative;
+            transition: color 0.4s ease;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--color-oro);
+            transition: all 0.4s ease;
+        }
+
+        .menu a:hover {
+            color: var(--color-oro-brillo);
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        .menu a:hover::after, .menu a.activo::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        .menu a.activo {
+            color: var(--color-oro);
+            font-weight: 700;
+        }
+
+        /* AREA DE APARADOR / SECCIÓN DE PRENDAS */
+        main {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            min-height: 50vh;
+        }
+
+        .contenedor-titulo {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        #titulo-seccion {
+            font-size: 32px;
+            letter-spacing: 3px;
+            color: var(--color-oro-brillo);
+            text-transform: uppercase;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        #titulo-seccion::after {
+            content: '♦  ♦  ♦';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: var(--color-oro);
+            letter-spacing: 5px;
+        }
+
+        /* Grid de Escaparate de Lujo */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        /* Tarjeta de Ropa Estilo Vitrina */
+        .producto-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 1px solid #2c2220;
+            border-radius: 4px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto-tarjeta:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-oro);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Contenedor de la Imagen Real de Ropa */
+        .producto-imagen-wrapper {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            border: 1px solid #362a28;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background-color: #110c0b;
+        }
+
+        .producto-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .producto-tarjeta:hover .producto-img {
+            transform: scale(1.08);
+        }
+
+        .producto-tarjeta h3 {
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--color-texto-blanco);
+        }
+
+        .precio {
+            color: var(--color-oro);
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        /* Botón de acción elegante */
+        .btn-ver {
+            background: transparent;
+            border: 1px solid var(--color-oro);
+            color: var(--color-oro-brillo);
+            padding: 8px 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-ver:hover {
+            background: var(--color-oro);
+            color: var(--color-madera);
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: #050404;
+            color: var(--color-texto-gris);
+            border-top: 1px solid #1a1312;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-contenedor">
+            <svg class="logo-grafico" viewBox="0 0 200 200">
+                <defs>
+                    <path id="rutaTextoArriba" d="M 30,100 A 70,70 0 0,1 170,100" fill="none" />
+                    <path id="rutaTextoAbajo" d="M 170,100 A 70,70 0 0,1 30,100" fill="none" />
+                </defs>
+                
+                <circle cx="100" cy="100" r="90" fill="#181110" stroke="#d4af37" stroke-width="2" />
+                <circle cx="100" cy="100" r="84" fill="none" stroke="#d4af37" stroke-dasharray="2,4" />
+                
+                <g id="silueta-vestido" transform="translate(68, 62) scale(0.7)">
+                    <path d="M45,10 C40,15 35,25 45,45 C50,42 55,42 60,45 C70,25 65,15 60,10 Z" fill="#d4af37"/>
+                    <path d="M45,47 C30,70 10,105 5,120 C25,125 80,125 100,120 C95,105 75,70 60,47 C55,50 50,50 45,47 Z" fill="#d4af37" opacity="0.9"/>
+                    <path d="M45,47 Q52,90 25,121 M52,48 Q54,95 53,123 M60,47 Q55,90 80,121" stroke="#181110" stroke-width="1.5" fill="none"/>
+                </g>
+
+                <path d="M 22,100 Q 25,95 28,100 Q 25,105 22,100 Z M 172,100 Q 175,95 178,100 Q 175,105 172,100 Z" fill="#d4af37"/>
+
+                <text font-family="'Playfair Display', serif" font-weight="bold" fill="#d4af37" font-size="12" letter-spacing="2.5">
+                    <textPath href="#rutaTextoArriba" startOffset="50%" text-anchor="middle">TIENDA DE ROPA</textPath>
+                </text>
+                <text font-family="'Playfair Display', serif" font-weight="bold" fill="#d4af37" font-size="16" letter-spacing="5">
+                    <textPath href="#rutaTextoAbajo" startOffset="50%" text-anchor="middle">MARY</textPath>
+                </text>
+            </svg>
+        </div>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="#" class="btn-categoria" data-categoria="todos">Todo el Catálogo</a></li>
+                <li><a href="#" class="btn-categoria" data-categoria="mujer">Apartado Mujer</a></li>
+                <li><a href="#" class="btn-categoria" data-categoria="hombre">Apartado Hombre</a></li>
+                <li><a href="#" class="btn-categoria" data-categoria="perfumes">Perfumes</a></li>
+                <li><a href="#" class="btn-categoria" data-categoria="joyeria">Joyería</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contenedor-titulo">
+            <h2 id="titulo-seccion">Colección Exclusiva</h2>
+        </div>
+        
+        <section class="productos-grid" id="contenedor-productos">
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tienda de Ropa Mary • Alta Costura & Estilo Co. • Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Inventario de Lujo Completo: Ropa, Perfumes y Joyería
+        const inventarioBoutique = [
+            // --- APARTADO MUJER ---
+            { 
+                id: 1, 
+                nombre: "Vestido de Gala Noir", 
+                categoria: "mujer", 
+                precio: "$149.00", 
+                urlImagen: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 3, 
+                nombre: "Abrigo Premium de Invierno", 
+                categoria: "mujer", 
+                precio: "$185.00", 
+                urlImagen: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRVvDjcBk0XXk3QR4LcMCGBhSI-jGw8G4gwvttZesM4DHpez4FzdB0C2pvVS6LfD5jCDvBlSVrLyPbCsYKX_9ZD6immrvg4aADqLLe5MSdXHrERkK7t4OfGEEG1_Z6awlUpczl8mA&usqp=CAc" 
+            },
+            { 
+                id: 5, 
+                nombre: "Blusa Seda de Primavera", 
+                categoria: "mujer", 
+                precio: "$65.00", 
+                urlImagen: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 7, 
+                nombre: "Conjunto Urbano Casual", 
+                categoria: "mujer", 
+                precio: "$95.00", 
+                urlImagen: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 13, 
+                nombre: "Gabardina de Lino Camel", 
+                categoria: "mujer", 
+                precio: "$160.00", 
+                urlImagen: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 14, 
+                nombre: "Traje Sastre Total Ivory", 
+                categoria: "mujer", 
+                precio: "$225.00", 
+                urlImagen: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" 
+            },
+
+            // --- APARTADO HOMBRE ---
+            { 
+                id: 2, 
+                nombre: "Traje de Etiqueta Slim", 
+                categoria: "hombre", 
+                precio: "$210.00", 
+                urlImagen: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 4, 
+                nombre: "Pantalón Casual Sastre", 
+                categoria: "hombre", 
+                precio: "$89.50", 
+                urlImagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 6, 
+                nombre: "Chaqueta de Cuero Aviador", 
+                categoria: "hombre", 
+                precio: "$195.00", 
+                urlImagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 8, 
+                nombre: "Suéter de Cachemira Fino", 
+                categoria: "hombre", 
+                precio: "$120.00", 
+                urlImagen: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 15, 
+                nombre: "Chaqueta Bomber Minimalist", 
+                categoria: "hombre", 
+                precio: "$135.00", 
+                urlImagen: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80" 
+            },
+            { 
+                id: 16, 
+                nombre: "Camisa Oxford Premium", 
+                categoria: "hombre", 
+                precio: "$75.00", 
+                urlImagen: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" 
+            },
+
+            // --- APARTADO PERFUMES ---
+            {
+                id: 9,
+                nombre: "Élixir de Rose (Dama)",
+                categoria: "perfumes",
+                precio: "$135.00",
+                urlImagen: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 10,
+                nombre: "Ambre Noir Intense (Caballero)",
+                categoria: "perfumes",
+                precio: "$145.00",
+                urlImagen: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 11,
+                nombre: "Jardín de Nuit Luxury (Dama)",
+                categoria: "perfumes",
+                precio: "$150.00",
+                urlImagen: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 12,
+                nombre: "Oud Impérial Eau (Caballero)",
+                categoria: "perfumes",
+                precio: "$165.00",
+                urlImagen: "https://i5.walmartimages.com/asr/e63b6d25-d85b-4fb5-9c37-56ef7721e78c.47053378d86063298c128821a0b9cff4.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF"
+            },
+            {
+                id: 17,
+                nombre: "Vanille Absolute (Dama)",
+                categoria: "perfumes",
+                precio: "$128.00",
+                urlImagen: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 18,
+                nombre: "Bleu Absolute Saphir (Caballero)",
+                categoria: "perfumes",
+                precio: "$155.00",
+                urlImagen: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- NUEVO APARTADO: JOYERÍA ---
+            {
+                id: 21,
+                nombre: "Anillo Imperial Oro 18K",
+                categoria: "joyeria",
+                precio: "$520.00",
+                urlImagen: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 22,
+                nombre: "Collar Minimalist Diamond",
+                categoria: "joyeria",
+                precio: "$680.00",
+                urlImagen: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 23,
+                nombre: "Brazalete Aureum Elegance",
+                categoria: "joyeria",
+                precio: "$450.00",
+                urlImagen: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 24,
+                nombre: "Reloj Élite Chronograph",
+                categoria: "joyeria",
+                precio: "$890.00",
+                urlImagen: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        const contenedor = document.getElementById("contenedor-productos");
+        const tituloSeccion = document.getElementById("titulo-seccion");
+        const botonesMenu = document.querySelectorAll(".btn-categoria");
+
+        function desplegarPrendas(categoriaFiltro) {
+            contenedor.innerHTML = ""; // Limpiar vitrina
+            
+            const articulosAptos = inventarioBoutique.filter(prenda => 
+                categoriaFiltro === "todos" || prenda.categoria === categoriaFiltro
+            );
+
+            articulosAptos.forEach(prenda => {
+                const tarjeta = document.createElement("div");
+                tarjeta.classList.add("producto-tarjeta");
+                tarjeta.innerHTML = `
+                    <div class="producto-imagen-wrapper">
+                        <img src="${prenda.urlImagen}" alt="${prenda.nombre}" class="producto-img" loading="lazy">
+                    </div>
+                    <h3>${prenda.nombre}</h3>
+                    <p class="precio">${prenda.precio}</p>
+                    <button class="btn-ver">Examinar</button>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+        // Manejo del menú
+        botonesMenu.forEach(boton => {
+            boton.addEventListener("click", (e) => {
+                e.preventDefault();
+                
+                botonesMenu.forEach(b => b.classList.remove("activo"));
+                boton.classList.add("activo");
+
+                const cat = boton.getAttribute("data-categoria");
+                
+                if(cat === "todos") tituloSeccion.innerText = "Colección Exclusiva";
+                else if(cat === "mujer") tituloSeccion.innerText = "Apartado de Mujer";
+                else if(cat === "hombre") tituloSeccion.innerText = "Apartado de Hombre";
+                else if(cat === "perfumes") tituloSeccion.innerText = "Alta Perfumería Exclusiva";
+                else if(cat === "joyeria") tituloSeccion.innerText = "Alta Joyería & Relojes";
+
+                desplegarPrendas(cat);
+            });
+        });
+
+        // Inicio por defecto
+        desplegarPrendas("todos");
+        document.querySelector('[data-categoria="todos"]').classList.add("activo");
+    </script>
+</body>
+</html>
